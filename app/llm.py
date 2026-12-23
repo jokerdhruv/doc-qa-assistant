@@ -12,7 +12,7 @@ def summarize_text(text):
         "http://localhost:11434/api/chat",
                 json={
                     "model": "llama3.1:8b",
-                    "messages": [{"role": "user", "content": text}],
+                    "messages": [{"role": "user", "content": "Summarise this text: " + text}],
                     "stream": False,
                     "format": DocumentSummary.model_json_schema(),
                     "options": {"num_predict": 500}
@@ -30,7 +30,7 @@ def fetch_title(title):
         "http://localhost:11434/api/chat",
         json={
             "model": "llama3.1:8b",
-            "messages":[{"role": "user" , "content": title}],
+            "messages":[{"role": "user" , "content": "Bring the rating : " + title}],
             "stream" : False,
             "format": TitleFetch.model_json_schema(),
             "options": {"num_predict": 500}
