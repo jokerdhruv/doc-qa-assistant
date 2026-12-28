@@ -40,7 +40,7 @@ def fetch_rating(doc:DocumentIn):
 @app.post("/summarize")
 def summarize(doc: DocumentIn):
     try : 
-      return summarize(doc.content)
+      return summarize_text(doc.content)
     except httpx.ConnectError: 
         raise HTTPException(status_code=503 , detail="The LLM is not available. Start Ollama and try again.")
     except httpx.TimeoutException :
