@@ -29,33 +29,14 @@ def ask_structured(prompt,model_class):
 
 
 def summarize_text(text):
-    # response = httpx.post(
-    #     "http://localhost:11434/api/chat",
-    #             json={
-    #                 "model": "llama3.1:8b",
-    #                 "messages": [{"role": "user", "content": "Summarise this text: " + text}],
-    #                 "stream": False,
-    #                 "format": DocumentSummary.model_json_schema(),
-    #                 "options": {"num_predict": 500}
-    #             },
-    #             timeout=120,
-    # )
+   
     return  ask_structured("Summarize this text : " + text , DocumentSummary)
 class TitleFetch(BaseModel):
     title : str
     summary : str
 
 def fetch_title(title):
-    # response = httpx.post(
-    #     "http://localhost:11434/api/chat",
-    #     json={
-    #         "model": "llama3.1:8b",
-    #         "messages":[{"role": "user" , "content": "Bring the rating : " + title}],
-    #         "stream" : False,
-    #         "format": TitleFetch.model_json_schema(),
-    #         "options": {"num_predict": 500}
-    #     }, timeout=120
-    # )
+  
     return ask_structured ("Bring the title : " + title , TitleFetch)
 
 class FetchRating(BaseModel):
@@ -65,16 +46,7 @@ class FetchRating(BaseModel):
 
 
 def fetch_Rating(text):
-    # response = httpx.post(
-    #     "http://localhost:11434/api/chat", 
-    #     json={
-    #         "model":"llama3.1:8b",
-    #         "options": {"num_predict": 500},
-    #         "messages":[{"role": "user" , "content": text}],
-    #         "format":FetchRating.model_json_schema(),
-    #         "stream" : False
-    #     },timeout=120
-    # )
+   
     return ask_structured("Bring the rating : "+ text , FetchRating)
     
 
