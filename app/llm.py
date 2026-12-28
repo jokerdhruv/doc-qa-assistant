@@ -7,8 +7,7 @@ class DocumentSummary(BaseModel):
     summary :str
     keywords :list[str]
 
-def schema_of(model_class):
-    return model_class.model_json_schema()
+
 
 
 
